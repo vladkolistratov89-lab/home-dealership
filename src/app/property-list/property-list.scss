@@ -1,0 +1,138 @@
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+.filter-card {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.property-card {
+  transition: all 0.3s ease;
+  border: 1px solid #e9ecef;
+  overflow: hidden;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border-color: #007bff;
+  }
+}
+
+.price-tag {
+  color: #28a745;
+  font-weight: bold;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.stat-card {
+  border: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  
+  .card-body {
+    padding: 1rem;
+  }
+}
+
+.card-img-container {
+  position: relative;
+}
+
+.card-badges {
+  z-index: 2;
+}
+
+.card-actions {
+  z-index: 2;
+}
+
+.property-specs {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.property-features {
+  .badge {
+    font-size: 0.7rem;
+  }
+}
+
+// Адаптивность
+@media (max-width: 768px) {
+  .property-card .card-img-top {
+    height: 150px !important;
+  }
+  
+  .filter-card .col-md-3,
+  .filter-card .col-md-2 {
+    margin-bottom: 1rem;
+  }
+}
+
+// Стили для list view
+.list-view {
+  .list-card {
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateX(5px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+  }
+  
+  .price-section {
+    .price-tag {
+      font-size: 1.5rem;
+    }
+  }
+  
+  .action-buttons {
+    .btn-group {
+      .btn {
+        border-radius: 6px;
+      }
+    }
+  }
+}
+
+// Стили для кнопок
+.btn-group {
+  .btn {
+    border-radius: 0;
+    
+    &:first-child {
+      border-top-left-radius: 6px;
+      border-bottom-left-radius: 6px;
+    }
+    
+    &:last-child {
+      border-top-right-radius: 6px;
+      border-bottom-right-radius: 6px;
+    }
+  }
+}
+
+// Стили для бейджей
+.badge {
+  font-size: 0.75rem;
+  padding: 0.4em 0.7em;
+}
+
+// Анимация спиннера
+.spinner-border {
+  animation: spinner-border 0.75s linear infinite;
+}

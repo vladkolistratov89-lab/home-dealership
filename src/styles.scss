@@ -1,0 +1,360 @@
+/* Импорт Bootstrap */
+@import 'bootstrap/scss/bootstrap';
+
+/* Кастомные переменные для недвижимости */
+:root {
+  --primary-color: #2c5530;
+  --primary-dark: #1e3a23;
+  --primary-light: #4a7c59;
+  --secondary-color: #8b4513;
+  --accent-color: #d4af37;
+  --text-dark: #2d3748;
+  --text-light: #718096;
+  --background-light: #f7fafc;
+  --border-color: #e2e8f0;
+}
+
+/* Глобальные стили */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+  background-color: #ffffff;
+  line-height: 1.6;
+}
+
+/* Кастомные кнопки */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #152a1a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(44, 85, 48, 0.3);
+  }
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  
+  &:hover {
+    background: linear-gradient(135deg, #219653 0%, #1e8749 100%);
+    transform: translateY(-2px);
+  }
+}
+
+/* Навигация */
+.navbar {
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%) !important;
+  
+  .navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white !important;
+    
+    &::before {
+      content: "🏠";
+      margin-right: 0.5rem;
+    }
+  }
+  
+  .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+    margin: 0 0.5rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      color: white !important;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    &.active {
+      color: white !important;
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+  }
+}
+
+/* Карточки объектов */
+.property-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  }
+  
+  .card-img-top {
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  
+  &:hover .card-img-top {
+    transform: scale(1.05);
+  }
+}
+
+/* Цены */
+.price-tag {
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+/* Бейджи */
+.badge {
+  font-weight: 500;
+  padding: 0.5em 0.8em;
+  
+  &.bg-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%) !important;
+  }
+  
+  &.bg-success {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%) !important;
+  }
+  
+  &.bg-warning {
+    background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%) !important;
+    color: white;
+  }
+}
+
+/* Герой секция */
+.hero-section {
+  background: linear-gradient(135deg, 
+    rgba(44, 85, 48, 0.9) 0%, 
+    rgba(30, 58, 35, 0.9) 100%),
+    url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 120px 0;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+  }
+  
+  .container {
+    position: relative;
+    z-index: 2;
+  }
+  
+  h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .lead {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+  }
+}
+
+/* Секции */
+section {
+  padding: 80px 0;
+}
+
+.bg-light {
+  background-color: var(--background-light) !important;
+}
+
+/* Фильтры */
+.filter-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  background: white;
+  
+  .card-title {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Формы */
+.form-control, .form-select {
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+  
+  &:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(44, 85, 48, 0.25);
+  }
+}
+
+/* Анимации */
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Статистические карточки */
+.stat-card {
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  }
+  
+  h5 {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+}
+
+/* Карточки типов недвижимости */
+.property-type-card {
+  border: none;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  text-align: center;
+  padding: 2rem 1rem;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  }
+  
+  span {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  
+  h5 {
+    color: var(--text-dark);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Улучшения для таблиц сравнения */
+.table {
+  th {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    border: none;
+    font-weight: 600;
+  }
+  
+  td {
+    border-color: var(--border-color);
+    vertical-align: middle;
+  }
+}
+
+/* Кастомный скроллбар */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 80px 0;
+    
+    h1 {
+      font-size: 2.5rem;
+    }
+    
+    .lead {
+      font-size: 1.1rem;
+    }
+  }
+  
+  section {
+    padding: 60px 0;
+  }
+  
+  .property-card .card-img-top {
+    height: 180px;
+  }
+}
+
+/* Утилиты */
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+.border-primary {
+  border-color: var(--primary-color) !important;
+}
+
+/* Иконки услуг */
+.service-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+  margin-bottom: 1rem;
+}
